@@ -12,6 +12,7 @@ body {
   color: var(--text);
   line-height: 1.6;
 }
+img, video, iframe { max-width: 100%; }
 a:focus-visible, select:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
@@ -190,7 +191,141 @@ a:focus-visible, select:focus-visible {
   font-weight: 600;
   transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
 }
-.pill:hover { background: var(--navy); color: #fff; }
-.footer { background: var(--navy); color: #fff; text-align: center; padding: 1.5rem; }
+.footer {
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem;
+}
 
-@media (max-width: 700px) { .about { grid-template-columns: 1fr; } }
+/* ---------- Design Portfolio entries ---------- */
+.portfolio-index { display: flex; flex-wrap: wrap; gap: .3rem; margin: 1rem 0 0; }
+.portfolio-index .pill { margin: .3rem .3rem .3rem 0; }
+
+.entry {
+  background: #fff;
+  border: 1px solid #dfe6f5;
+  border-top: 4px solid var(--blue);
+  border-radius: 6px;
+  padding: 1.6rem;
+  margin-top: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  transition: box-shadow .25s ease;
+  scroll-margin-top: 1rem;
+  overflow: hidden;
+}
+.entry:hover { box-shadow: 0 0 0 2px var(--blue), 0 14px 30px rgba(11,31,77,.18); }
+.entry h3 { margin-top: 0; font-size: 1.5rem; color: var(--navy); }
+.entry h4 { margin: 1.5rem 0 .4rem; color: var(--navy); }
+.entry h5 { margin: 1.2rem 0 .3rem; color: var(--blue); font-size: 1rem; }
+.entry figure { margin: 1rem 0; }
+.entry figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 520px;
+  height: auto;
+  border: 1px solid #dfe6f5;
+  border-radius: 4px;
+}
+.entry figcaption { font-size: .85rem; color: #666; margin-top: .3rem; }
+.entry code {
+  background: var(--light);
+  padding: .1rem .35rem;
+  border-radius: 3px;
+  font-size: .9em;
+}
+.entry pre {
+  background: #0b1f4d;
+  color: #e6edff;
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: .85rem;
+  max-height: 600px;
+}
+.entry pre code { background: none; padding: 0; }
+.stages > li { margin-bottom: 1rem; }
+.record {
+  margin: 1rem 0;
+  padding: .8rem 1rem;
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  border-radius: 4px;
+  font-size: 1.05rem;
+}
+
+/* Videos: fixed 16:9 box that always fits the page width */
+.video {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+  margin: 1rem 0;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.video iframe, .video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+  background: #000;
+}
+
+/* (kept in case any yellow boxes remain) */
+.todo {
+  background: #fff8d6;
+  border-left: 4px solid #f0b400;
+  padding: .5rem .8rem;
+  border-radius: 4px;
+  font-size: .9rem;
+}
+
+/* ================= HOVER / FOCUS EFFECTS ================= */
+@media (hover: hover) {
+  .nav a:hover::after,
+  .nav a:focus-visible::after { transform: scaleX(1); }
+
+  .btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 0 3px rgba(255,255,255,.55), 0 12px 28px rgba(0,0,0,.3);
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(-8px) scale(1.03);
+    z-index: 2;
+    box-shadow: 0 0 0 2px var(--blue), 0 18px 36px rgba(11,31,77,.25);
+  }
+  .project:hover { cursor: pointer; }
+  .project:hover img { filter: brightness(1.06) saturate(1.1); }
+  .card:hover .tags span { background: var(--blue); color: #fff; }
+  .skills .card:hover li:hover { transform: translateX(6px); color: var(--blue); }
+
+  .about img:hover {
+    transform: translateY(-6px) rotate(-1.5deg) scale(1.03);
+    box-shadow: 0 0 0 3px var(--blue), 0 18px 36px rgba(0,0,0,.3);
+  }
+
+  .pill:hover {
+    background: var(--navy);
+    color: #fff;
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 10px 22px rgba(11,31,77,.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 700px) {
+  .about { grid-template-columns: 1fr; }
+  .nav { justify-content: center; gap: .4rem 1.2rem; }
+  .entry { padding: 1.1rem; }
+}
