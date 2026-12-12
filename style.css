@@ -22,7 +22,7 @@ a:focus-visible, select:focus-visible {
   position: relative;
   overflow: hidden;
   min-height: 100vh;
-  min-height: 100svh;            /* accounts for mobile browser bars */
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -43,7 +43,6 @@ a:focus-visible, select:focus-visible {
   position: relative;
   z-index: 1;
 }
-/* auto margins center the title group vertically below the nav */
 .hero h1 {
   font-size: clamp(2.6rem, 8vw, 5.5rem);
   margin: auto 0 .5rem;
@@ -58,7 +57,8 @@ a:focus-visible, select:focus-visible {
 
 .nav {
   display: flex;
-  gap: 1.8rem;
+  flex-wrap: wrap;
+  gap: .4rem 1.8rem;
   justify-content: flex-end;
   width: 100%;
   max-width: 1100px;
@@ -70,7 +70,7 @@ a:focus-visible, select:focus-visible {
   font-weight: 600;
   padding: .25rem 0;
 }
-.nav a::after {                 /* animated underline */
+.nav a::after {
   content: "";
   position: absolute;
   left: 0; bottom: 0;
@@ -93,7 +93,12 @@ a:focus-visible, select:focus-visible {
 }
 
 /* ---------- Sections ---------- */
-.section { max-width: 1100px; margin: auto; padding: 5rem 1.5rem; }
+.section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 5rem 1.5rem;
+  scroll-margin-top: 1rem;
+}
 .section.alt { max-width: none; background: var(--light); }
 .section.alt > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
 .section h2 {
@@ -144,13 +149,20 @@ a:focus-visible, select:focus-visible {
   border-radius: 4px;
   transition: filter .25s ease;
 }
-/* make the whole project card clickable via its "Read more" link */
+.project p { font-size: .95rem; }
 .project a { color: var(--blue); font-weight: 600; text-decoration: none; }
 .project a::after { content: ""; position: absolute; inset: 0; }
 
 .skills ul { list-style: none; padding: 0; }
 .skills li { transition: transform .2s ease, color .2s ease; }
 .skills li::before { content: "◆ "; color: var(--blue); }
+
+.date {
+  margin: -.4rem 0 .6rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--blue);
+}
 
 /* ---------- Tags ---------- */
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
@@ -185,8 +197,76 @@ a:focus-visible, select:focus-visible {
   padding: 1.5rem;
 }
 
+/* ---------- Design Portfolio entries ---------- */
+.portfolio-index { display: flex; flex-wrap: wrap; gap: .3rem; margin: 1rem 0 0; }
+.portfolio-index .pill { margin: .3rem .3rem .3rem 0; }
+
+.entry {
+  background: #fff;
+  border: 1px solid #dfe6f5;
+  border-top: 4px solid var(--blue);
+  border-radius: 6px;
+  padding: 1.6rem;
+  margin-top: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  transition: box-shadow .25s ease;
+  scroll-margin-top: 1rem;
+}
+.entry:hover { box-shadow: 0 0 0 2px var(--blue), 0 14px 30px rgba(11,31,77,.18); }
+.entry h3 { margin-top: 0; font-size: 1.5rem; color: var(--navy); }
+.entry h4 { margin: 1.5rem 0 .4rem; color: var(--navy); }
+.entry h5 { margin: 1.2rem 0 .3rem; color: var(--blue); font-size: 1rem; }
+.entry figure { margin: 1rem 0; }
+.entry figure img { max-width: 100%; border: 1px solid #dfe6f5; border-radius: 4px; }
+.entry figcaption { font-size: .85rem; color: #666; margin-top: .3rem; }
+.entry code {
+  background: var(--light);
+  padding: .1rem .35rem;
+  border-radius: 3px;
+  font-size: .9em;
+}
+.entry pre {
+  background: #0b1f4d;
+  color: #e6edff;
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: .85rem;
+}
+.entry pre code { background: none; padding: 0; }
+.stages > li { margin-bottom: 1rem; }
+.record {
+  margin: 1rem 0;
+  padding: .8rem 1rem;
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  border-radius: 4px;
+  font-size: 1.05rem;
+}
+
+/* Videos (works for <video> and <iframe>) */
+.video { position: relative; aspect-ratio: 16 / 9; margin: 1rem 0; }
+.video iframe, .video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: #000;
+}
+
+/* Yellow placeholder boxes: search "TODO" in index.html and delete them all before submitting */
+.todo {
+  background: #fff8d6;
+  border-left: 4px solid #f0b400;
+  padding: .5rem .8rem;
+  border-radius: 4px;
+  font-size: .9rem;
+}
+span.todo, strong.todo { display: inline; padding: .1rem .4rem; }
+
 /* ================= HOVER / FOCUS EFFECTS ================= */
-/* (hover: hover) keeps these off touch screens, where hover gets "stuck" */
 @media (hover: hover) {
   .nav a:hover::after,
   .nav a:focus-visible::after { transform: scaleX(1); }
@@ -200,20 +280,12 @@ a:focus-visible, select:focus-visible {
   .card:focus-within {
     transform: translateY(-8px) scale(1.03);
     z-index: 2;
-    box-shadow:
-      0 0 0 2px var(--blue),                 /* highlight outline */
-      0 18px 36px rgba(11,31,77,.25);        /* lifted shadow */
+    box-shadow: 0 0 0 2px var(--blue), 0 18px 36px rgba(11,31,77,.25);
   }
   .project:hover { cursor: pointer; }
   .project:hover img { filter: brightness(1.06) saturate(1.1); }
-  .card:hover .tags span {
-    background: var(--blue);
-    color: #fff;
-  }
-  .skills .card:hover li:hover {
-    transform: translateX(6px);
-    color: var(--blue);
-  }
+  .card:hover .tags span { background: var(--blue); color: #fff; }
+  .skills .card:hover li:hover { transform: translateX(6px); color: var(--blue); }
 
   .about img:hover {
     transform: translateY(-6px) rotate(-1.5deg) scale(1.03);
@@ -228,7 +300,6 @@ a:focus-visible, select:focus-visible {
   }
 }
 
-/* respect users who turn off animation */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
   html { scroll-behavior: auto; }
@@ -236,14 +307,6 @@ a:focus-visible, select:focus-visible {
 
 @media (max-width: 700px) {
   .about { grid-template-columns: 1fr; }
-  .nav { justify-content: center; gap: 1.2rem; }
+  .nav { justify-content: center; gap: .4rem 1.2rem; }
+  .entry { padding: 1.1rem; }
 }
-
-/* ---------- Project/activity dates ---------- */
-.date {
-  margin: -.4rem 0 .6rem;
-  font-size: .85rem;
-  font-weight: 600;
-  color: var(--blue);
-}
-.project p { font-size: .95rem; }
