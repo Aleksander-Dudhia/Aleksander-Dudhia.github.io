@@ -3,52 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name | Mechanical Engineering Portfolio</title>
+  <title>Aleksander Dudhia | Mechanical Engineering Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="hero">
+  <canvas id="heroCanvas"></canvas>
   <nav class="nav">
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
+    <a href="#design-portfolio">Design Portfolio</a>
+    <a href="#activities">Activities</a>
     <a href="#contact">Contact</a>
   </nav>
-  <h1>Your Name</h1>
-  <p>Mechanical Engineering Student · CAD · Manufacturing · Simulation</p>
+  <h1>Aleksander Dudhia</h1>
+  <p>Mechanical Engineering Student · Aerospace · Design · Manufacturing · Controls</p>
   <a class="btn" href="#projects">View My Projects</a>
 </header>
 
-<section id="about" class="section">
-  <h2>About Me</h2>
-  <div class="about">
-    <div>
-      <p>Short bio: your major, school, what you're interested in, and what you're looking for (internships, co-ops, etc.).</p>
-      <p>Something personal: clubs, hobbies, a machine shop you love.</p>
-    </div>
-    <img src="images/headshot.jpg" alt="Photo of Your Name">
-  </div>
-</section>
+
 
 <section id="skills" class="section alt">
   <h2>Skills</h2>
   <div class="grid skills">
     <div class="card">
       <h3>CAD &amp; Design</h3>
-      <ul><li>SolidWorks</li><li>Fusion 360</li><li>GD&amp;T</li></ul>
+      <ul><li>SolidWorks</li><li>Onshape</li><li>Morph Charts &amp; Glass Box Diagrams</li><li>Engineering Drawings</li></ul>
     </div>
     <div class="card">
       <h3>Manufacturing</h3>
-      <ul><li>CNC Mill</li><li>Lathe</li><li>3D Printing</li><li>Laser Cutting</li></ul>
-    </div>
-    <div class="card">
-      <h3>Analysis</h3>
-      <ul><li>ANSYS</li><li>MATLAB</li><li>Hand Calculations</li></ul>
+      <ul><li>Machining</li><li>Laser Cutting</li><li>3D Printing</li><li>Assembly &amp; Wiring</li></ul>
     </div>
     <div class="card">
       <h3>Programming</h3>
-      <ul><li>Python</li><li>MATLAB</li><li>C++</li></ul>
+      <ul><li>Python</li><li>MATLAB</li><li>Julia</li><li>Java</li><li>Arduino</li></ul>
+    </div>
+    <div class="card">
+      <h3>Electronics &amp; Tools</h3>
+      <ul><li>Servo &amp; Stepper Motors</li><li>Light Sensors</li><li>Circuit Design</li><li>Microsoft Office &amp; Google Suite</li></ul>
     </div>
   </div>
 </section>
@@ -60,43 +54,409 @@
     <select id="skillFilter">
       <option value="all">All</option>
       <option value="cad">CAD</option>
-      <option value="simulation">Simulation</option>
       <option value="fabrication">Fabrication</option>
+      <option value="electronics">Electronics</option>
+      <option value="programming">Programming</option>
+      <option value="aerospace">Aerospace</option>
+      <option value="analysis">Analysis</option>
       <option value="matlab">MATLAB</option>
     </select>
     <span id="count"></span>
   </div>
 
   <div class="grid projects">
-    <article class="card project" data-tags="cad fabrication">
-      <img src="images/project1.jpg" alt="Project 1">
-      <h3>Project Title</h3>
-      <p>One-sentence description of what it is and the result.</p>
-      <div class="tags"><span>CAD</span><span>Fabrication</span></div>
-      <a href="projects/project1.html">Read more →</a>
+
+    <article class="card project" data-tags="programming electronics fabrication">
+      <img src="images/sudoku-robot.jpg" alt="Autonomous Sudoku-solving Cartesian robot" onerror="this.style.display='none'">
+      <h3>Autonomous Sudoku-Solving Cartesian Robot</h3>
+      <p class="date">Aug 2026 – Nov 2026</p>
+      <p>Team of 4 building a 3.5-DOF Cartesian machine with a custom solenoid-actuated, belt-indexed stamp end effector. It photographs a printed Sudoku, solves it, and stamps the missing digits into the correct cells. I wrote Python software that reads the puzzle with a k-NN classifier trained on digit images from 15 fonts and solves it with a backtracking algorithm.</p>
+      <div class="tags"><span>Programming</span><span>Electronics</span><span>Fabrication</span></div>
     </article>
 
-    <article class="card project" data-tags="matlab simulation">
-      <img src="images/project2.jpg" alt="Project 2">
-      <h3>Another Project</h3>
-      <p>Short description.</p>
-      <div class="tags"><span>MATLAB</span><span>Simulation</span></div>
-      <a href="projects/project2.html">Read more →</a>
+    <article class="card project" data-tags="aerospace analysis electronics">
+      <img src="images/dbf.jpg" alt="AIAA Design Build Fly aircraft" onerror="this.style.display='none'">
+      <h3>AIAA Design Build Fly</h3>
+      <p class="date">Feb 2026 – May 2026</p>
+      <p>Researched and selected wing type and configuration, fuselage shape, and engine model, and ran a weighted comparison of design alternatives with the team. Calculated motor, propeller, battery, and ESC specifications to meet a thrust-to-weight target of 0.7, and sourced all components within budget.</p>
+      <div class="tags"><span>Aerospace</span><span>Analysis</span><span>Electronics</span></div>
     </article>
-    <!-- copy/paste more cards -->
+
+    <article class="card project" data-tags="cad fabrication electronics programming">
+      <img src="images/lutron-lamp.jpg" alt="Camera-tracking lamp" onerror="this.style.display='none'">
+      <h3>Lutron Lighting Innovation Competition</h3>
+      <p class="date">Jan 2026 – Feb 2026</p>
+      <p>Designed and built a portable lamp that tracks a small 3D-printed letter "I" using a camera, an ArUco marker, and servos that aim the lamp head. Worked with a team of 3 under a tight budget and timeline. The CAD housing hides wiring and electronics inside tubes, holders, and storage compartments.</p>
+      <div class="tags"><span>CAD</span><span>Fabrication</span><span>Electronics</span><span>Programming</span></div>
+    </article>
+
+    <article class="card project" data-tags="fabrication electronics programming">
+      <img src="images/color-sorter.jpg" alt="Portable color sorter" onerror="this.style.display='none'">
+      <h3>Color Sorter</h3>
+      <p class="date">Sep 2025 – Dec 2025</p>
+      <p>Led a team of 4 to design and build a portable color sorter for candies and small objects, following the full engineering design process with Morph charts and Glass Box diagrams. A Gantt chart helped us finish 6 days early. Used machining, laser cutting, 3D printing, wiring, and coding, with servo and stepper motors and light sensors.</p>
+      <div class="tags"><span>Fabrication</span><span>Electronics</span><span>Programming</span></div>
+    </article>
+
+    <article class="card project" data-tags="matlab analysis programming">
+      <img src="images/truss.jpg" alt="Truss design" onerror="this.style.display='none'">
+      <h3>Truss Design Project</h3>
+      <p class="date">Sep 2025 – Dec 2025</p>
+      <p>Designed and built a truss to support an assigned load using material analysis. Wrote a MATLAB algorithm to evaluate candidate designs, compute individual member forces, and predict theoretical maximum load. Worked with the team to collect data and model critical buckling load as a function of member length.</p>
+      <div class="tags"><span>MATLAB</span><span>Analysis</span><span>Programming</span></div>
+    </article>
+
+    <article class="card project" data-tags="aerospace cad analysis electronics">
+      <img src="images/nozzle.jpg" alt="Rocket nozzle CAD model" onerror="this.style.display='none'">
+      <h3>Rocket Nozzle (BU Rocket Propulsion Group)</h3>
+      <p class="date">Sep 2024 – Dec 2025</p>
+      <p>Calculated nozzle values optimized for a specific altitude and built 2 SolidWorks models to compare designs. Designed the electronic circuit system that controls and fires the nozzles, and defended the design rationale and calculations to the executive board in a series of design reviews.</p>
+      <div class="tags"><span>Aerospace</span><span>CAD</span><span>Analysis</span><span>Electronics</span></div>
+    </article>
+
+    <article class="card project" data-tags="cad electronics programming">
+      <img src="images/temp-sensor.jpg" alt="Temperature sensor enclosure" onerror="this.style.display='none'">
+      <h3>Temperature Sensor</h3>
+      <p class="date">Jan 2025 – May 2025</p>
+      <p>Measured sample enclosures with Vernier calipers and radius gauges, made engineering drawings, and designed a portable housing and battery holder in Onshape with easy access for repairs. Programmed the Arduino UI and an alarm (LCD, buzzer, LEDs) that alerts when temperature crosses adjustable thresholds.</p>
+      <div class="tags"><span>CAD</span><span>Electronics</span><span>Programming</span></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- =====================================================================
+     DESIGN PORTFOLIO
+     Yellow "TODO" boxes = things for you to fill in. Search "TODO" before submitting.
+     ===================================================================== -->
+<section id="design-portfolio" class="section alt">
+  <h2>Design Portfolio</h2>
+  <p>Course design work for ME 360 Electromechanical Design: mechanism design, the foam plotter exercise, the Cartesian motion system, and motor speed control.</p>
+
+  <div class="portfolio-index">
+    <a class="pill" href="#mechanism">1. Mechanism Design</a>
+    <a class="pill" href="#foam-plotter">2. Foam Plotter</a>
+    <a class="pill" href="#cartesian">3. Cartesian Motion</a>
+    <a class="pill" href="#cart">4. Motor Speed Control Cart</a>
+  </div>
+
+  <!-- ============ 1. MECHANISM DESIGN ============ -->
+  <article class="entry" id="mechanism">
+    <h3>1. Mechanism Design Project</h3>
+
+    <h4>Goal</h4>
+    <p>Research the dimensions of a standard ISO shipping container. Design a door and mechanism which moves it such that the door rests on top of the container.</p>
+
+    <h4>Constraints</h4>
+    <p>The linkage must be anchored to the side of the container, and the door cannot traverse the body of the container.</p>
+
+    <h4>Design Process</h4>
+    <p>The critical part of the design process was determining the location of the pivots on the side of the container body that would produce the desired door motion To achieve this I plotted the door and container with ISO dimensions and created points at both ends of the door. Then I plotted the door in different positions along its intented path, and used the points on the door at the various positions to form perpendicular bisectors, illustrating possible pivot locations to achieve rotation between two positions. Once the pivots were determiend, I created the mechanism by connecting the appropriate door points to pivot points using links and tested the motion to ensure the door fully clears the container body, creating the desired and physically pluasible door opening motion.</p>
+
+
+    <h4>SolidWorks Motion Model</h4>
+    <div class="video">
+      <video controls playsinline preload="metadata" src="videos/mechanism-motion.mp4"></video>
+    </div>
+    
+  </article>
+
+  <!-- ============ 2. FOAM PLOTTER ============ -->
+  <article class="entry" id="foam-plotter">
+    <h3>2. Foam Plotter Exercise</h3>
+
+    <h4>Overview</h4>
+    <p>Create a machine using linear stages that draws any image you upload.</p>
+
+    <h4>Process</h4>
+    <p>We constructed screw-driven linear stages using foam and a stepper motor actuator controlling a marker. We were able to use an Arduino board and F-Engrave to take a picture of hand-drawn image, convert to g-code, and move the linear stages and marker actuator accordingly to recreate the image on a new sheet of paper.</p>
+
+
+    <h4>System in Action</h4>
+    <div class="video">
+      <video controls playsinline preload="metadata" src="videos/plotter.MOV"></video>
+    </div>
+
+  </article>
+
+  <!-- ============ 3. CARTESIAN MOTION ============ -->
+  <article class="entry" id="cartesian">
+    <h3>3. Cartesian Motion Project: Autonomous Sudoku-Solving Robot</h3>
+
+    <h4>Idea: What We Built and Why</h4>
+    <p>Because we all love sudoku, our team of 4 built a 3.5-DOF Cartesian machine that photographs a printed Sudoku puzzle, solves it, and stamps the missing digits into the correct cells. The goal was to combine motion control, computer vision, and a purpose-built end effector in one automated system.</p>
+
+    <h4>Design Requirements</h4>
+    <ul>
+      <li>3-DOF motion system performing a task of our choice.</li>
+      <li>End-effector work area of at least 2.5 in × 2.5 in.</li>
+      <li>Small and light enough to carry in a backpack, and assembled by one person in 10 minutes or less.</li>
+      <li>Provided components: aluminum extrusion (structure and linear guide), stepper motors, belts and pulleys. All other parts 3D printed or laser cut, with standard fasteners.</li>
+    </ul>
+
+    <h4>System Sketch with Degrees of Freedom</h4>
+    <figure>
+      <img src="images/sudoku-dof-sketch.jpeg" alt="Sketch of the Cartesian system with degrees of freedom labeled" onerror="this.style.display='none'">
+      <figcaption>Complete system with each degree of freedom labeled.</figcaption>
+    </figure>
+
+    <h4>Prototyping Process</h4>
+    <p>In our process we utilized many cycles of revision and iteration. Unexpected problems arose such as the stamp actuator rotating unintentionally with the movement of the linear stage, or the software positioning the stamp inaccurately, resulting in numbers stamped off the page or in incorrect boxes. However we brainstormed solutions and revised as a team to implement solutions such as creating attachments to physically restrict the stamp from rotating, or implementing a calibration stage before each run where we stamp the outside of the sudoku grid and mark each stamp location to ensure accuracy between the camera and the stamp.</p>
+
+    <h4>System in Action</h4>
+    <div class="video">
+      <video controls playsinline preload="metadata" src="videos/sudoku-demo.MOV"></video>
+    </div>
+
+    <h4>Technical Skills Highlighted</h4>
+    <ul>
+      <li><strong>Custom end effector:</strong> solenoid-actuated, belt-indexed stamp.</li>
+      <li><strong>Computer vision / ML (Python):</strong> k-NN digit classifier trained on digit images generated from 15 fonts, used to read the photographed puzzle.</li>
+      <li><strong>Algorithms (Python):</strong> backtracking Sudoku solver.</li>
+      <li><strong>Mechanical design and fabrication:</strong> CAD, 3D printing, laser cutting, belt-driven linear stages.</li>
+    </ul>
+  </article>
+
+  <!-- ============ 4. MOTOR SPEED CONTROL CART ============ -->
+  <article class="entry" id="cart">
+    <h3>4. Motor Speed Control: Bar-Transport Cart</h3>
+
+    <p><strong>Goal:</strong> transport a 1-foot vertical 8020 aluminum bar (1010 profile) 5–10 ft and back, stop to stop, without toppling, in the minimum time. The bar rests on the platform with no glue, fasteners, or side supports.</p>
+
+
+    <h4>i) Individual Design: The Five Stages</h4>
+    <ol class="stages">
+      <li>
+        <strong>Stage 1: Theoretical acceleration.</strong> Used a simplified rigid-body model to find the maximum platform acceleration before the bar tips. Tipping about the rear bottom edge starts when the inertial overturning moment equals the restoring moment of gravity.
+        <br>By orienting the bar so that a corner faces the direction of motion instead of a flat face I was able to increase the maximum acceleration before the bar topples. For the 1 in × 1 in bar of height 12 in, this gives a<sub>max</sub> ≈ 1.156 m/s².
+      </li>
+      <li>
+        <strong>Stage 2: Assembly creation.</strong> Built a simplified SolidWorks assembly of the platform, the bar, and the floor, attaching the bar to the platform with mates instead of Contact Forces to avoid over-constraining the model.
+        
+      </li>
+      <li>
+        <strong>Stage 3: Motion model.</strong> Used a linear motor to accelerate the platform at different rates and monitored the vertical forces at the front and back of the bar to find the acceleration at which it starts to tip. Then confirmed that my value matches that of my previous calculation in stage 1.
+      </li>
+      <li>
+        <strong>Stage 4: Rotary motor and wheels.</strong> Modeled my own cart design: wheels mounted on the platform and tangent to the floor, coupled with 1:1 gear mates, a rack-and-pinion mate linking wheel rotation to cart translation, and a rotary motor replacing the linear motor.
+        
+      </li>
+      <li>
+        <strong>Stage 5: Optimal velocity profile.</strong> Using the maximum allowable acceleration, found the fastest 10 ft out-and-back profile that keeps the bar upright, as a result, the predicted record time was 6.495 seconds. The cart accelerates at a<sub>max</sub>, cruises at the motor's top speed if it reaches it, then decelerates at a<sub>max</sub>. With a motor limit of 240 rpm (ω = 25.1 rad/s), the wheel diameter is set by <code>v<sub>max</sub> = ω·r</code>, so <code>D = 2·v<sub>max</sub> / ω</code>.
+      </li>
+    </ol>
+
+    <figure>
+      <img src="images/cart-simulation.png" alt="SolidWorks motion study of the cart" onerror="this.style.display='none'">
+      <figcaption>SolidWorks motion model of the cart.</figcaption>
+    </figure>
+    <p> <a href="downloads/cart-simulation.zip">cart-simulation.zip</a> </p>
+
+    <h4>ii) Team Prototype: Design, Construction, and Testing</h4>
+
+    <h5>Physical Design and Construction</h5>
+    <p>We designed and printed components for the axle and wheel connections, drilled mounting holes to secure each component, carefully determing the position of the motor and axle to maintain belt tension. Initially, we laser cut our wheels then drilled holes for the axle shaft but the resulting fit was not tight enough. After experimenting with different glues and adhesives to connect the wheels to the shaft with little success, we decided to instead 3D print new wheels with higher precision holes, solving the issue.</p>
+    
+
+    <h5>Control Strategy</h5>
+    <p>We used the equations and calculations done in the earlier stages to program the optimal velocity profile with modifiable variables such as target distance for the competition. Using the encoder pulses we were able to measure the velocity, and we utilized proportional control through adjustable gains to follow the optimal velocity profile as accurately as possible. During prototype testing we noticed the cart travelling the correct distance forward but always stopping short on the return trip so we implemented a positional tracking aspect comparing the encoder readings to the ideal profile at any given point and utilziing a positional gain and extra correction period at the end of the cycle to correct any discrepancy between measured and ideal position.</p>
+
+    <h5>Arduino Code</h5>
+    <pre><code>// 
+const int encA=2;
+const int encB=3;
+const int motorRED=5;
+const int motorBLK=6;
+
+// ----edit numbers ----
+double dist_ft = 6.0;    // one-way distance in feet
+double aMax    = 15.5;    // max acceleration in in/s^2 from simulation
+double rpmMax  = 237.5;   // measured max motor rpm
+double r_in    = 3.00;    // wheel radius in inches 
+double kp      = 2.0;     // speed gain: PWM units per rpm of speed error
+double kpos    = 0.5;     // position gain: extra rpm requested per inch of position error
+
+//Variables to compute
+volatile long counter=0;
+double w=0, v_out=0, target=0, error=0;
+double dist, vpk, vCap, tAcc, tCru, tLeg, tTotal;
+double xRef=0, xMeas=0, posError=0;
+long lastCount=0, startCount=0;
+unsigned long t0, tLast;
+const unsigned long TS = 50;       // control period in ms
+const double holdMax = 5.0;        // max seconds spent correcting after the profile ends
+
+void setup() {
+  pinMode(encA,INPUT);
+  pinMode(encB,INPUT);
+  attachInterrupt(digitalPinToInterrupt(encA),myFunction,RISING);
+  Serial.begin(9600);
+
+  // Plan the profile
+  dist = dist_ft*12.0;
+  vCap = r_in*2*PI*rpmMax/60.0;
+  vpk  = min(sqrt(aMax*dist), vCap);
+  tAcc = vpk/aMax;
+  tCru = max(0.0, (dist - vpk*vpk/aMax)/vpk);
+  tLeg = 2*tAcc + tCru;
+  tTotal = 2*tLeg;
+
+  //Serial.println("Send any character to start");
+  //while (!Serial.available()) {}
+
+  Serial.println("vpk="+String(vpk)+" tLeg="+String(tLeg)+" tTotal="+String(tTotal));
+  //Serial.println("t, xRef, xMeas, target, speed, v_out");
+
+  noInterrupts(); startCount = counter; interrupts();   // this spot is "position 0"
+  lastCount = startCount;
+  t0 = tLast = millis();
+}
+
+void loop() {
+  unsigned long now = millis();
+  if (now - tLast < TS) return;
+  double dt = (now - tLast)/1000.0;
+  tLast = now;
+  double t = (now - t0)/1000.0;
+
+  // ---- Measure speed (rpm) and position (inches from the start) ----
+  noInterrupts(); long c = counter; interrupts();
+  Serial.println("counter = " + String(c));
+  w = (c - lastCount)/dt * 60.0*1.5/360.0;
+  lastCount = c;
+  xMeas = (c - startCount) * 1.5/360.0 * 2*PI*r_in;
+
+  // ---- Where should the cart be, and how fast, right now? ----
+  double v = 0;       // reference cart speed, in/s
+  if (t < tTotal) 
+  {
+    double tl;                      // time within the current leg
+    if (t < tLeg) 
+    {
+      tl = t;
+    } else 
+    {
+      tl = t - tLeg;
+    }
+
+    double xLeg;                    // distance covered so far in this leg
+    if (tl < tAcc) 
+    {                // speeding up
+      v = aMax*tl;
+      xLeg = 0.5*aMax*tl*tl;
+    }
+    else if (tl < tAcc + tCru) 
+    {    // cruising
+      v = vpk;
+      xLeg = 0.5*aMax*tAcc*tAcc + vpk*(tl - tAcc);
+    }
+    else 
+    {                          // slowing down
+      double tr = tLeg - tl;        // time remaining in this leg
+      v = aMax*tr;
+      xLeg = dist - 0.5*aMax*tr*tr;
+    }
+
+    if (t < tLeg) 
+    {
+      xRef = xLeg;                  // outbound: position grows from 0 to dist
+    } else 
+    {
+      xRef = dist - xLeg;           // return: position falls from dist to 0
+      v = -v;
+    }
+  }
+  else 
+  {
+    v = 0;                          // profile is over: the goal is to sit at 0
+    xRef = 0;
+  }
+
+  // ---- Position correction ----
+  posError = xRef - xMeas;          // positive = cart is behind where it should be
+  target = v/(2*PI*r_in)*60.0 + kpos*posError;    // rpm wanted, adjusted for position
+
+  // ---- Speed control ----
+  error = target - w;
+  v_out = 255.0*target/rpmMax + kp*error;
+
+  if (v_out>0)
+  {
+    if (v_out>255) v_out=255;
+    analogWrite(motorBLK,int(v_out));
+    analogWrite(motorRED,0);
+  }
+  else 
+  {
+    if (v_out<-255) v_out=-255;
+    analogWrite(motorRED,int(-v_out));
+    analogWrite(motorBLK,0);
+  }
+
+  Serial.println("t= "+String(t)+", xRef= "+String(xRef)+", xMeas= "+String(xMeas)+", target= "+String(target)+", speed= "+String(w)+", v_out= "+String(int(v_out)));
+
+  // ---- Stop once the profile is over and the cart is back at the start ----
+  if (t >= tTotal) 
+  {
+    if (fabs(posError) < 0.5 || t > tTotal + holdMax) 
+    {
+      analogWrite(motorBLK,0);
+      analogWrite(motorRED,0);
+      Serial.println("DONE, final position (in) = "+String(xMeas));
+      while (true) {}
+    }
+  }
+}
+
+void myFunction()
+{
+  if (digitalRead(3)==HIGH) counter++;
+  else counter--;
+}
+</code></pre>
+
+    <h5>Testing and Iterations</h5>
+    <p>Friction/contact between the wheels and the cart body created vibrations that wobbled the bar, forcing us to reduce our max acceleration, and required tuning of the gain values since the cart was consistently slowed by the contact friction.</p>
+
+    <h5>System at Work (Competition Run)</h5>
+    <div class="video">
+      <video controls playsinline preload="metadata" src="videos/cart-demo.MOV"></video>
+    </div>
+    
+  </article>
+</section>
+
+<section id="activities" class="section">
+  <h2>Leadership &amp; Activities</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>BU Rocket Propulsion Group</h3>
+      <p class="date">Aug 2024 – Present</p>
+      <p>Developing and testing club projects, including a Horizontal Test Stand for faster firing tests and the Argo liquid rocket, designed to break the collegiate liquid rocket apogee record.</p>
+    </div>
+    <div class="card">
+      <h3>BU AIAA</h3>
+      <p class="date">Aug 2024 – Present</p>
+      <p>Research and discuss aerospace, and compete in team competitions such as Design Build Fly.</p>
+    </div>
+    <div class="card">
+      <h3>Teens Give Back</h3>
+      <p class="date">Aug 2021 – Aug 2024</p>
+      <p>Volunteered at events and community service initiatives supporting disadvantaged groups.</p>
+    </div>
   </div>
 </section>
 
 <section id="contact" class="section alt center">
   <h2>Contact Me</h2>
   <p>I'm always interested in hearing about new projects and opportunities!</p>
-  <a class="pill" href="mailto:you@university.edu">Email</a>
-  <a class="pill" href="https://linkedin.com/in/yourname">LinkedIn</a>
-  <a class="pill" href="https://github.com/yourusername">GitHub</a>
+  <a class="pill" href="mailto:aadudhia@bu.edu">Email</a>
+  <a class="pill" href="https://www.linkedin.com/in/aleksanderdudhia" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="pill" href="https://github.com/Aleksander-Dudhia" target="_blank" rel="noopener">GitHub</a>
   <a class="pill" href="resume.pdf">Resume</a>
 </section>
 
-<footer class="footer">© 2026 Your Name</footer>
+<footer class="footer">© 2026 Aleksander Dudhia</footer>
 <script src="script.js"></script>
 </body>
 </html>
