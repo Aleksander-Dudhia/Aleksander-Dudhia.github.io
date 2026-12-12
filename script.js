@@ -4,6 +4,12 @@
   const cards = document.querySelectorAll(".project");
   const count = document.getElementById("count");
   if (!select) return;
+/* ---------- Project filter ---------- */
+(function () {
+  const select = document.getElementById("skillFilter");
+  const cards = document.querySelectorAll(".project");
+  const count = document.getElementById("count");
+  if (!select) return;
 
   function applyFilter() {
     const val = select.value;
