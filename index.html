@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name | Mechanical Engineering Portfolio</title>
+  <title>Aleksander Dudhia | Mechanical Engineering Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="hero">
+  <canvas id="heroCanvas"></canvas>
   <nav class="nav">
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
+    <a href="#activities">Activities</a>
     <a href="#contact">Contact</a>
   </nav>
-  <h1>Your Name</h1>
-  <p>Mechanical Engineering Student · CAD · Manufacturing · Simulation</p>
+  <h1>Aleksander Dudhia</h1>
+  <p>Mechanical Engineering Student · Aerospace · Design · Manufacturing · Controls</p>
   <a class="btn" href="#projects">View My Projects</a>
 </header>
 
@@ -24,10 +26,11 @@
   <h2>About Me</h2>
   <div class="about">
     <div>
-      <p>Short bio: your major, school, what you're interested in, and what you're looking for (internships, co-ops, etc.).</p>
-      <p>Something personal: clubs, hobbies, a machine shop you love.</p>
+      <p>I'm a Mechanical Engineering student at Boston University's College of Engineering (B.S., expected May 2028) with a focus on aerospace, propulsion, and hands-on design and manufacturing.</p>
+      <p>I design, build, and test things: rocket nozzles, an autonomous Sudoku-solving robot, a camera-tracking lamp, and more. My work combines CAD, machining, 3D printing, electronics, and code.</p>
+      <p>Outside of class I'm a member of the BU Rocket Propulsion Group and BU AIAA. I speak English and Polish.</p>
     </div>
-    <img src="images/headshot.jpg" alt="Photo of Your Name">
+    <img src="images/headshot.jpg" alt="Photo of Aleksander Dudhia" onerror="this.style.display='none'">
   </div>
 </section>
 
@@ -36,19 +39,19 @@
   <div class="grid skills">
     <div class="card">
       <h3>CAD &amp; Design</h3>
-      <ul><li>SolidWorks</li><li>Fusion 360</li><li>GD&amp;T</li></ul>
+      <ul><li>SolidWorks</li><li>Onshape</li><li>Morph Charts &amp; Glass Box Diagrams</li><li>Engineering Drawings</li></ul>
     </div>
     <div class="card">
       <h3>Manufacturing</h3>
-      <ul><li>CNC Mill</li><li>Lathe</li><li>3D Printing</li><li>Laser Cutting</li></ul>
-    </div>
-    <div class="card">
-      <h3>Analysis</h3>
-      <ul><li>ANSYS</li><li>MATLAB</li><li>Hand Calculations</li></ul>
+      <ul><li>Machining</li><li>Laser Cutting</li><li>3D Printing</li><li>Assembly &amp; Wiring</li></ul>
     </div>
     <div class="card">
       <h3>Programming</h3>
-      <ul><li>Python</li><li>MATLAB</li><li>C++</li></ul>
+      <ul><li>Python</li><li>MATLAB</li><li>Julia</li><li>Java</li><li>Arduino</li></ul>
+    </div>
+    <div class="card">
+      <h3>Electronics &amp; Tools</h3>
+      <ul><li>Servo &amp; Stepper Motors</li><li>Light Sensors</li><li>Circuit Design</li><li>Microsoft Office &amp; Google Suite</li></ul>
     </div>
   </div>
 </section>
@@ -60,43 +63,108 @@
     <select id="skillFilter">
       <option value="all">All</option>
       <option value="cad">CAD</option>
-      <option value="simulation">Simulation</option>
       <option value="fabrication">Fabrication</option>
+      <option value="electronics">Electronics</option>
+      <option value="programming">Programming</option>
+      <option value="aerospace">Aerospace</option>
+      <option value="analysis">Analysis</option>
       <option value="matlab">MATLAB</option>
     </select>
     <span id="count"></span>
   </div>
 
   <div class="grid projects">
-    <article class="card project" data-tags="cad fabrication">
-      <img src="images/project1.jpg" alt="Project 1">
-      <h3>Project Title</h3>
-      <p>One-sentence description of what it is and the result.</p>
-      <div class="tags"><span>CAD</span><span>Fabrication</span></div>
-      <a href="projects/project1.html">Read more →</a>
+
+    <article class="card project" data-tags="programming electronics fabrication">
+      <img src="images/sudoku-robot.jpg" alt="Autonomous Sudoku-solving Cartesian robot" onerror="this.style.display='none'">
+      <h3>Autonomous Sudoku-Solving Cartesian Robot</h3>
+      <p class="date">Aug 2026 – Nov 2026</p>
+      <p>Team of 4 building a 3.5-DOF Cartesian machine with a custom solenoid-actuated, belt-indexed stamp end effector. It photographs a printed Sudoku, solves it, and stamps the missing digits into the correct cells. I wrote Python software that reads the puzzle with a k-NN classifier trained on digit images from 15 fonts and solves it with a backtracking algorithm.</p>
+      <div class="tags"><span>Programming</span><span>Electronics</span><span>Fabrication</span></div>
     </article>
 
-    <article class="card project" data-tags="matlab simulation">
-      <img src="images/project2.jpg" alt="Project 2">
-      <h3>Another Project</h3>
-      <p>Short description.</p>
-      <div class="tags"><span>MATLAB</span><span>Simulation</span></div>
-      <a href="projects/project2.html">Read more →</a>
+    <article class="card project" data-tags="aerospace analysis electronics">
+      <img src="images/dbf.jpg" alt="AIAA Design Build Fly aircraft" onerror="this.style.display='none'">
+      <h3>AIAA Design Build Fly</h3>
+      <p class="date">Feb 2026 – May 2026</p>
+      <p>Researched and selected wing type and configuration, fuselage shape, and engine model, and ran a weighted comparison of design alternatives with the team. Calculated motor, propeller, battery, and ESC specifications to meet a thrust-to-weight target of 0.7, and sourced all components within budget.</p>
+      <div class="tags"><span>Aerospace</span><span>Analysis</span><span>Electronics</span></div>
     </article>
-    <!-- copy/paste more cards -->
+
+    <article class="card project" data-tags="cad fabrication electronics programming">
+      <img src="images/lutron-lamp.jpg" alt="Camera-tracking lamp" onerror="this.style.display='none'">
+      <h3>Lutron Lighting Innovation Competition</h3>
+      <p class="date">Jan 2026 – Feb 2026</p>
+      <p>Designed and built a portable lamp that tracks a small 3D-printed letter "I" using a camera, an ArUco marker, and servos that aim the lamp head. Worked with a team of 3 under a tight budget and timeline. The CAD housing hides wiring and electronics inside tubes, holders, and storage compartments.</p>
+      <div class="tags"><span>CAD</span><span>Fabrication</span><span>Electronics</span><span>Programming</span></div>
+    </article>
+
+    <article class="card project" data-tags="fabrication electronics programming">
+      <img src="images/color-sorter.jpg" alt="Portable color sorter" onerror="this.style.display='none'">
+      <h3>Color Sorter</h3>
+      <p class="date">Sep 2025 – Dec 2025</p>
+      <p>Led a team of 4 to design and build a portable color sorter for candies and small objects, following the full engineering design process with Morph charts and Glass Box diagrams. A Gantt chart helped us finish 6 days early. Used machining, laser cutting, 3D printing, wiring, and coding, with servo and stepper motors and light sensors.</p>
+      <div class="tags"><span>Fabrication</span><span>Electronics</span><span>Programming</span></div>
+    </article>
+
+    <article class="card project" data-tags="matlab analysis programming">
+      <img src="images/truss.jpg" alt="Truss design" onerror="this.style.display='none'">
+      <h3>Truss Design Project</h3>
+      <p class="date">Sep 2025 – Dec 2025</p>
+      <p>Designed and built a truss to support an assigned load using material analysis. Wrote a MATLAB algorithm to evaluate candidate designs, compute individual member forces, and predict theoretical maximum load. Worked with the team to collect data and model critical buckling load as a function of member length.</p>
+      <div class="tags"><span>MATLAB</span><span>Analysis</span><span>Programming</span></div>
+    </article>
+
+    <article class="card project" data-tags="aerospace cad analysis electronics">
+      <img src="images/nozzle.jpg" alt="Rocket nozzle CAD model" onerror="this.style.display='none'">
+      <h3>Rocket Nozzle (BU Rocket Propulsion Group)</h3>
+      <p class="date">Sep 2024 – Dec 2025</p>
+      <p>Calculated nozzle values optimized for a specific altitude and built 2 SolidWorks models to compare designs. Designed the electronic circuit system that controls and fires the nozzles, and defended the design rationale and calculations to the executive board in a series of design reviews.</p>
+      <div class="tags"><span>Aerospace</span><span>CAD</span><span>Analysis</span><span>Electronics</span></div>
+    </article>
+
+    <article class="card project" data-tags="cad electronics programming">
+      <img src="images/temp-sensor.jpg" alt="Temperature sensor enclosure" onerror="this.style.display='none'">
+      <h3>Temperature Sensor</h3>
+      <p class="date">Jan 2025 – May 2025</p>
+      <p>Measured sample enclosures with Vernier calipers and radius gauges, made engineering drawings, and designed a portable housing and battery holder in Onshape with easy access for repairs. Programmed the Arduino UI and an alarm (LCD, buzzer, LEDs) that alerts when temperature crosses adjustable thresholds.</p>
+      <div class="tags"><span>CAD</span><span>Electronics</span><span>Programming</span></div>
+    </article>
+
   </div>
 </section>
 
-<section id="contact" class="section alt center">
+<section id="activities" class="section alt">
+  <h2>Leadership &amp; Activities</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>BU Rocket Propulsion Group</h3>
+      <p class="date">Aug 2024 – Present</p>
+      <p>Developing and testing club projects, including a Horizontal Test Stand for faster firing tests and the Argo liquid rocket, designed to break the collegiate liquid rocket apogee record.</p>
+    </div>
+    <div class="card">
+      <h3>BU AIAA</h3>
+      <p class="date">Aug 2024 – Present</p>
+      <p>Research and discuss aerospace, and compete in team competitions such as Design Build Fly.</p>
+    </div>
+    <div class="card">
+      <h3>Teens Give Back</h3>
+      <p class="date">Aug 2021 – Aug 2024</p>
+      <p>Volunteered at events and community service initiatives supporting disadvantaged groups.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section center">
   <h2>Contact Me</h2>
   <p>I'm always interested in hearing about new projects and opportunities!</p>
-  <a class="pill" href="mailto:you@university.edu">Email</a>
-  <a class="pill" href="https://linkedin.com/in/yourname">LinkedIn</a>
-  <a class="pill" href="https://github.com/yourusername">GitHub</a>
+  <a class="pill" href="mailto:aadudhia@bu.edu">Email</a>
+  <a class="pill" href="https://www.linkedin.com/in/aleksanderdudhia" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="pill" href="https://github.com/Aleksander-Dudhia" target="_blank" rel="noopener">GitHub</a>
   <a class="pill" href="resume.pdf">Resume</a>
 </section>
 
-<footer class="footer">© 2026 Your Name</footer>
+<footer class="footer">© 2026 Aleksander Dudhia</footer>
 <script src="script.js"></script>
 </body>
 </html>
